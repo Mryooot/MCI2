@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>MCI2 Touchspiel</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        touch-action: none;
+        background: #0a0c0e;
+      }
+      #gameCanvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        touch-action: none;
+        outline: none;
+      }
+      #shopCardsOverlay,
+      #shopWeaponsOverlay,
+      #gameEndOverlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 14px;
+        padding: 20px;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #c9beb0;
+        background: rgba(8, 10, 12, 0.92);
+      }
+      #gameEndOverlay {
+        z-index: 20;
+      }
+      #shopCardsOverlay.isVisible,
+      #shopWeaponsOverlay.isVisible,
+      #gameEndOverlay.isVisible {
+        display: flex;
+      }
+      #shopCardsOverlay h2,
+      #shopWeaponsOverlay h2,
+      #gameEndOverlay h2 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: #b8a892;
+        border-bottom: 1px solid #3a342c;
+        padding-bottom: 8px;
+        margin-bottom: 4px;
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+      }
+      #shopCardsOverlay p,
+      #shopWeaponsOverlay p,
+      #gameEndOverlay p {
+        font-size: 0.88rem;
+        color: #8a8074;
+        max-width: 300px;
+        text-align: center;
+        line-height: 1.35;
+      }
+      #shopWeaponsFeedback {
+        min-height: 1.25rem;
+        font-size: 0.85rem;
+        color: #9a907f;
+        max-width: 300px;
+        text-align: center;
+      }
+      #shopWeaponsFeedback.isOk {
+        color: #8a9f7a;
+      }
+      #shopWeaponsFeedback.isErr {
+        color: #b07060;
+      }
+      #shopCardsOverlay .shopCardRow,
+      #shopWeaponsOverlay .shopWeaponRow {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 300px;
+      }
+      #shopCardsOverlay button,
+      #shopWeaponsOverlay button,
+      #gameEndOverlay button {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+        border-radius: 4px;
+        border: 1px solid #4a4238;
+        background: #14181c;
+        color: #d8cfc0;
+        cursor: pointer;
+      }
+      #shopCardsOverlay button:hover,
+      #shopWeaponsOverlay button:hover,
+      #gameEndOverlay button:hover {
+        background: #1c2228;
+        border-color: #5c5348;
+      }
+      #shopCardsOverlay button:active,
+      #shopWeaponsOverlay button:active,
+      #gameEndOverlay button:active {
+        background: #101418;
+      }
+      #shopCardsOverlay button:disabled,
+      #shopWeaponsOverlay button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #shopContinueButton {
+        margin-top: 6px;
+        max-width: 300px;
+        width: 100%;
+      }
+      #dungeonMapOpenButton {
+        position: fixed;
+        z-index: 8;
+        left: 11px;
+        top: 54px;
+        min-height: 34px;
+        padding: 0 12px 0 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #d2c4a8;
+        text-shadow: 0 1px 1px rgba(0, 0, 0, 0.65);
+        background: linear-gradient(168deg, #232a32 0%, #161a20 48%, #101418 100%);
+        border: 1px solid rgba(90, 78, 62, 0.55);
+        border-radius: 7px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 245, 230, 0.07),
+          inset 0 -2px 4px rgba(0, 0, 0, 0.35),
+          0 3px 12px rgba(0, 0, 0, 0.55);
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #dungeonMapOpenButton::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 8px;
+        margin-left: 1px;
+        border: 1.5px solid #a89878;
+        border-radius: 1px;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35) inset;
+        opacity: 0.9;
+      }
+      #dungeonMapOpenButton:hover {
+        color: #e8dcc4;
+        border-color: rgba(120, 106, 86, 0.75);
+        background: linear-gradient(168deg, #2a323c 0%, #1a2028 48%, #12161c 100%);
+      }
+      #dungeonMapOpenButton:active {
+        transform: translateY(1px);
+        box-shadow:
+          inset 0 2px 6px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(255, 245, 230, 0.04);
+      }
+      #dungeonMapOverlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 17;
+        background: rgba(4, 6, 8, 0.94);
+        touch-action: none;
+      }
+      #dungeonMapOverlay.isVisible {
+        display: block;
+      }
+      #dungeonMapCanvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        touch-action: none;
+      }
+      #dungeonMapCloseButton {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 2;
+        min-height: 36px;
+        padding: 0 16px;
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #d2c4a8;
+        text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(168deg, #232a32 0%, #161a20 48%, #101418 100%);
+        border: 1px solid rgba(90, 78, 62, 0.55);
+        border-radius: 7px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 245, 230, 0.06),
+          0 3px 12px rgba(0, 0, 0, 0.45);
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #dungeonMapCloseButton:hover {
+        color: #e8dcc4;
+        border-color: rgba(120, 106, 86, 0.75);
+      }
+      #dungeonMapCloseButton:active {
+        transform: translateY(1px);
+      }
+    </style>
+  </head>
+  <body>
+    <button type="button" id="dungeonMapOpenButton" aria-label="Dungeon-Karte öffnen">Karte</button>
+    <canvas id="gameCanvas" tabindex="0" aria-label="Spielfeld"></canvas>
+    <div id="shopCardsOverlay" aria-hidden="true">
+      <h2>Belohnung</h2>
+      <p>Wähle eine Karte — ein Upgrade pro Zwischenstopp.</p>
+      <div class="shopCardRow upgradeButtons">
+        <button type="button" id="shopCard0">Karte A</button>
+        <button type="button" id="shopCard1">Karte B</button>
+        <button type="button" id="shopCard2">Karte C</button>
+      </div>
+    </div>
+    <div id="shopWeaponsOverlay" aria-hidden="true">
+      <h2>Händler</h2>
+      <p>Preise stehen auf den Knöpfen. Übrige Münzen nimmst du mit.</p>
+      <div class="shopWeaponRow upgradeButtons">
+        <button type="button" id="shopWeaponDagger">Dolch</button>
+        <button type="button" id="shopWeaponSpear">Speer</button>
+        <button type="button" id="shopWeaponCrossbow">Armbrust</button>
+      </div>
+      <p id="shopWeaponsFeedback" class="shopFeedback" aria-live="polite"></p>
+      <button type="button" id="shopContinueButton">Weiter</button>
+    </div>
+    <div id="gameEndOverlay" aria-hidden="true">
+      <h2 id="gameEndTitle">Runde vorbei</h2>
+      <p id="gameEndSubtitle"></p>
+      <button type="button" id="gameRestartButton">Neu starten</button>
+    </div>
+    <div id="dungeonMapOverlay" aria-hidden="true">
+      <button type="button" id="dungeonMapCloseButton">Schließen</button>
+      <canvas id="dungeonMapCanvas" aria-label="Dungeon-Karte"></canvas>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

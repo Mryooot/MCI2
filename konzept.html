@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>MCI2 – Touchspiel Konzept</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+    }
+
+    .slide {
+      width: 960px;
+      min-height: 540px;
+      margin: 40px auto;
+      background: #16213e;
+      border-radius: 12px;
+      padding: 50px 60px;
+      position: relative;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      page-break-after: always;
+    }
+
+    .slide-number {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e94560;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #e94560;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 22px;
+      color: #a8d8ea;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    h3 {
+      font-size: 16px;
+      color: #e94560;
+      margin: 20px 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      padding: 5px 0 5px 20px;
+      position: relative;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #ccc;
+    }
+
+    ul li::before {
+      content: '▸';
+      color: #e94560;
+      position: absolute;
+      left: 0;
+    }
+
+    ul li ul li::before {
+      content: '–';
+      color: #a8d8ea;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 10px;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    /* ── Sketch / Canvas ── */
+    .sketch-container {
+      margin-top: 20px;
+    }
+
+    canvas.sketch {
+      display: block;
+      border-radius: 8px;
+      background: #0f3460;
+    }
+
+    .caption {
+      font-size: 12px;
+      color: #777;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* ── Interaction cards ── */
+    .card {
+      background: #0f3460;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card .icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .card h4 {
+      font-size: 14px;
+      color: #a8d8ea;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    .card .badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: #e94560;
+      color: white;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .level-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    .level-table th {
+      background: #e94560;
+      color: white;
+      padding: 8px 14px;
+      text-align: left;
+    }
+
+    .level-table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid #2a2a4a;
+      color: #ccc;
+    }
+
+    .level-table tr:nth-child(even) td {
+      background: #0f3460;
+    }
+
+    @media print {
+      body { background: white; }
+      .slide {
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        width: 100%;
+        min-height: 100vh;
+        background: #16213e;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     FOLIE 1 – Spielkonzept
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="tag">Laborprojekt 1 · MCI2</div>
+  <h1>Dungeon Crawler</h1>
+  <h2>Touch-basiertes Top-Down Kampfspiel</h2>
+
+  <div class="two-col">
+    <div>
+      <h3>Spielidee</h3>
+      <ul>
+        <li>Top-Down Dungeon Crawler im Casual-Stil</li>
+        <li>Spieler erkundet Räume und bekämpft Monster</li>
+        <li>Jedes Level endet mit einem Bosskampf</li>
+        <li>Nach jedem Boss: Upgrade wählen (Leben, Speed, Angriff)</li>
+        <li>5 Level mit steigender Schwierigkeit</li>
+      </ul>
+
+      <h3>Spielablauf</h3>
+      <ul>
+        <li>Räume werden durch Türen verbunden</li>
+        <li>Tür öffnet sich erst wenn alle Monster besiegt sind</li>
+        <li>Neue Waffe ab Level 3: Bogen statt Schwert</li>
+        <li>Spieler hat ein Lebensbalken – bei 0 = Game Over</li>
+      </ul>
+
+      <h3>Technologie</h3>
+      <ul>
+        <li>HTML Canvas + TypeScript</li>
+        <li>Lauffähig auf Chrome, Edge, Firefox</li>
+        <li>Touch-optimiert für Mobilgeräte</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Level-Übersicht</h3>
+      <table class="level-table">
+        <tr><th>Level</th><th>Neu eingeführt</th></tr>
+        <tr><td>1</td><td>Grundmechaniken, Schwert</td></tr>
+        <tr><td>2</td><td>Schnellere Gegner</td></tr>
+        <tr><td>3</td><td>Bogen freigeschaltet</td></tr>
+        <tr><td>4</td><td>Gegner mit mehr HP</td></tr>
+        <tr><td>5</td><td>Finaler Boss</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="slide-number">1 / 4</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     FOLIE 2 – Visuelle Elemente / Oberfläche
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="tag">Spieloberfläche</div>
+  <h1>Visuelle Elemente</h1>
+  <h2>Skizze der Spieloberfläche</h2>
+
+  <div class="two-col">
+    <div class="sketch-container">
+      <canvas class="sketch" id="gameSketch" width="380" height="300"></canvas>
+      <p class="caption">Schematische Darstellung der Spieloberfläche</p>
+    </div>
+
+    <div>
+      <h3>UI-Elemente</h3>
+      <ul>
+        <li><span style="color:#4ade80">■</span> Lebensbalken – oben links</li>
+        <li><span style="color:#facc15">■</span> Level-Anzeige – oben rechts</li>
+        <li><span style="color:#60a5fa">○</span> Virtueller Joystick – unten links</li>
+        <li><span style="color:#f87171">○</span> Angriffs-Button – unten rechts</li>
+      </ul>
+
+      <h3>Spielelemente</h3>
+      <ul>
+        <li><span style="color:#a78bfa">●</span> Spieler – Kreis mit Richtungspfeil</li>
+        <li><span style="color:#f87171">●</span> Gegner – rote Kreise (verschiedene Größen)</li>
+        <li><span style="color:#fb923c">●</span> Boss – großer oranger Kreis</li>
+        <li><span style="color:#fbbf24">→</span> Projektil – kleiner gelber Kreis (Pfeil)</li>
+        <li><span style="color:#475569">■</span> Wände – graue Rechtecke</li>
+        <li><span style="color:#334155">□</span> Türen – dunklere Öffnungen in Wänden</li>
+        <li><span style="color:#22d3ee">✦</span> Upgrade-Item – Stern nach Bosskampf</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-number">2 / 4</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     FOLIE 3 – Interaktionskonzept Übersicht
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="tag">Interaktionskonzept</div>
+  <h1>3 Touch-Interaktionen</h1>
+  <h2>Spielsteuerung im Überblick</h2>
+
+  <div class="three-col">
+
+    <div class="card">
+      <div class="icon">🕹️</div>
+      <h4>Joystick</h4>
+      <p>
+        1-Finger Drag auf der linken Bildschirmhälfte.<br><br>
+        Spieler bewegt sich in die gezogene Richtung.<br><br>
+        Charakter <strong>rotiert</strong> zur Bewegungsrichtung.
+      </p>
+      <span class="badge">Rotation + Translation</span>
+    </div>
+
+    <div class="card">
+      <div class="icon">👆</div>
+      <h4>Angriff</h4>
+      <p>
+        Tap auf der rechten Bildschirmhälfte.<br><br>
+        Mit Schwert: Nahkampf-Hieb in Blickrichtung.<br><br>
+        Mit Bogen: Pfeil wird abgeschossen.
+      </p>
+      <span class="badge">Tap</span>
+    </div>
+
+    <div class="card">
+      <div class="icon">🤏</div>
+      <h4>Zoom</h4>
+      <p>
+        2-Finger Pinch-Geste auf dem Canvas.<br><br>
+        Finger auseinander = herauszoomen.<br><br>
+        Finger zusammen = hineinzoomen.
+      </p>
+      <span class="badge">2-Finger Pinch</span>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 28px;">
+    <h3>Anforderungserfüllung</h3>
+    <ul style="display:flex; gap:30px; flex-wrap:wrap;">
+      <li>3 Interaktionen ✓</li>
+      <li>1× Rotation (Joystick → Charakter dreht sich) ✓</li>
+      <li>1× Zwei-Finger Interaktion (Pinch-Zoom) ✓</li>
+      <li>Touch-Events auf HTML Canvas ✓</li>
+    </ul>
+  </div>
+
+  <div class="slide-number">3 / 4</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     FOLIE 4 – Interaktions-Skizzen
+══════════════════════════════════════════════ -->
+<div class="slide">
+  <div class="tag">Interaktionskonzept</div>
+  <h1>Interaktions-Skizzen</h1>
+  <h2>Gesten im Detail</h2>
+
+  <div class="three-col">
+
+    <div class="sketch-container" style="text-align:center">
+      <canvas class="sketch" id="joystickSketch" width="220" height="200"></canvas>
+      <p class="caption">Joystick – 1 Finger zieht, Charakter rotiert</p>
+    </div>
+
+    <div class="sketch-container" style="text-align:center">
+      <canvas class="sketch" id="tapSketch" width="220" height="200"></canvas>
+      <p class="caption">Tap – Angriff in Blickrichtung</p>
+    </div>
+
+    <div class="sketch-container" style="text-align:center">
+      <canvas class="sketch" id="pinchSketch" width="220" height="200"></canvas>
+      <p class="caption">2-Finger Pinch – Zoom</p>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 28px;">
+    <h3>Technische Umsetzung</h3>
+    <ul style="display:flex; gap: 40px; flex-wrap:wrap;">
+      <li>touchstart / touchmove / touchend Events</li>
+      <li>Touch-ID Tracking für Mehrfinger-Gesten</li>
+      <li>Joystick-Delta berechnet Winkel via <code style="color:#a8d8ea">Math.atan2</code></li>
+      <li>Pinch-Distanz via <code style="color:#a8d8ea">hypot(dx, dy)</code></li>
+    </ul>
+  </div>
+
+  <div class="slide-number">4 / 4</div>
+</div>
+
+
+<script>
+// ── Folie 2: Spieloberfläche Skizze ──
+(function() {
+  const c = document.getElementById('gameSketch');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  // Hintergrund
+  ctx.fillStyle = '#0f3460';
+  ctx.fillRect(0, 0, W, H);
+
+  // Wände (Raum)
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(20, 20, W - 40, H - 80);
+
+  // Tür oben
+  ctx.fillStyle = '#0f3460';
+  ctx.fillRect(W/2 - 20, 20, 40, 6);
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(W/2 - 15, 17, 30, 10);
+
+  // HP Bar
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(30, 30, 120, 14);
+  ctx.fillStyle = '#4ade80';
+  ctx.fillRect(30, 30, 80, 14);
+  ctx.fillStyle = '#fff';
+  ctx.font = '10px Arial';
+  ctx.fillText('HP', 32, 42);
+
+  // Level
+  ctx.fillStyle = '#facc15';
+  ctx.font = 'bold 12px Arial';
+  ctx.fillText('Level 3', W - 70, 42);
+
+  // Spieler
+  const px = W / 2, py = H / 2 - 10;
+  ctx.beginPath();
+  ctx.arc(px, py, 16, 0, Math.PI * 2);
+  ctx.fillStyle = '#a78bfa';
+  ctx.fill();
+  // Richtungspfeil
+  ctx.beginPath();
+  ctx.moveTo(px, py);
+  ctx.lineTo(px + 22, py - 10);
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Gegner
+  [[120, 100], [250, 130], [300, 80]].forEach(([ex, ey]) => {
+    ctx.beginPath();
+    ctx.arc(ex, ey, 12, 0, Math.PI * 2);
+    ctx.fillStyle = '#f87171';
+    ctx.fill();
+  });
+
+  // Joystick (unten links)
+  ctx.beginPath();
+  ctx.arc(55, H - 35, 22, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(96,165,250,0.2)';
+  ctx.fill();
+  ctx.strokeStyle = '#60a5fa';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(62, H - 40, 10, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(96,165,250,0.6)';
+  ctx.fill();
+
+  // Angriff Button (unten rechts)
+  ctx.beginPath();
+  ctx.arc(W - 50, H - 35, 22, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(248,113,113,0.3)';
+  ctx.fill();
+  ctx.strokeStyle = '#f87171';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 13px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('⚔', W - 50, H - 30);
+})();
+
+// ── Folie 4: Joystick Skizze ──
+(function() {
+  const c = document.getElementById('joystickSketch');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  ctx.fillStyle = '#0f3460';
+  ctx.fillRect(0, 0, W, H);
+
+  // Joystick base
+  const cx = 80, cy = 140;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 40, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(96,165,250,0.15)';
+  ctx.fill();
+  ctx.strokeStyle = '#60a5fa';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Joystick knob (gezogen nach oben rechts)
+  const kx = cx + 22, ky = cy - 18;
+  ctx.beginPath();
+  ctx.arc(kx, ky, 18, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(96,165,250,0.6)';
+  ctx.fill();
+
+  // Finger
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath();
+  ctx.ellipse(kx + 2, ky - 22, 10, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Charakter
+  ctx.beginPath();
+  ctx.arc(160, 100, 18, 0, Math.PI * 2);
+  ctx.fillStyle = '#a78bfa';
+  ctx.fill();
+
+  // Rotation Pfeil um Charakter
+  ctx.beginPath();
+  ctx.arc(160, 100, 28, -Math.PI * 0.8, Math.PI * 0.2);
+  ctx.strokeStyle = '#e94560';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  // Pfeilspitze
+  ctx.beginPath();
+  ctx.moveTo(185, 88);
+  ctx.lineTo(190, 78);
+  ctx.lineTo(180, 80);
+  ctx.fillStyle = '#e94560';
+  ctx.fill();
+
+  ctx.fillStyle = '#aaa';
+  ctx.font = '11px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('Charakter rotiert', 160, 145);
+  ctx.fillText('zur Zielrichtung', 160, 158);
+})();
+
+// ── Folie 4: Tap Skizze ──
+(function() {
+  const c = document.getElementById('tapSketch');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  ctx.fillStyle = '#0f3460';
+  ctx.fillRect(0, 0, W, H);
+
+  // Spieler
+  ctx.beginPath();
+  ctx.arc(90, 110, 20, 0, Math.PI * 2);
+  ctx.fillStyle = '#a78bfa';
+  ctx.fill();
+
+  // Blickrichtung / Angriff
+  ctx.beginPath();
+  ctx.moveTo(108, 100);
+  ctx.lineTo(180, 70);
+  ctx.strokeStyle = '#facc15';
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([5, 4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Gegner
+  ctx.beginPath();
+  ctx.arc(190, 62, 14, 0, Math.PI * 2);
+  ctx.fillStyle = '#f87171';
+  ctx.fill();
+
+  // Tap Finger
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath();
+  ctx.ellipse(160, 160, 10, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Tap Ringe
+  [20, 32, 44].forEach(r => {
+    ctx.beginPath();
+    ctx.arc(160, 160, r, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(248,113,113,${0.5 - r/100})`;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  });
+
+  ctx.fillStyle = '#aaa';
+  ctx.font = '11px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('Tap → Angriff in', 110, 170);
+  ctx.fillText('Blickrichtung', 110, 183);
+})();
+
+// ── Folie 4: Pinch Skizze ──
+(function() {
+  const c = document.getElementById('pinchSketch');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  ctx.fillStyle = '#0f3460';
+  ctx.fillRect(0, 0, W, H);
+
+  // Mini-Map im Hintergrund
+  ctx.fillStyle = 'rgba(255,255,255,0.04)';
+  ctx.fillRect(30, 30, 160, 120);
+  ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(30, 30, 160, 120);
+
+  // Zoom-Linien (Pfeile auseinander)
+  const cx = W/2, cy = 90;
+  const pairs = [
+    [cx, cy, cx - 55, cy - 40],
+    [cx, cy, cx + 55, cy + 40],
+  ];
+  pairs.forEach(([x1, y1, x2, y2]) => {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = '#22d3ee';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  // Finger 1 (oben links)
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath();
+  ctx.ellipse(cx - 52, cy - 44, 10, 14, -0.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Finger 2 (unten rechts)
+  ctx.beginPath();
+  ctx.ellipse(cx + 52, cy + 44, 10, 14, -0.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#aaa';
+  ctx.font = '11px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('2 Finger auseinander', W/2, 160);
+  ctx.fillText('= herauszoomen', W/2, 173);
+})();
+</script>
+
+</body>
+</html>
