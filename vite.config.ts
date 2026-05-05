@@ -23,6 +23,7 @@ function devServerReminderPlugin(): Plugin {
         console.log("Nur die Zeile „Network: https://192.168…“ nutzen (mit https, nicht http).");
         console.log("Falls der Browser „HTTP bei HTTPS-only“ meldet: du nutzt noch http://");
         console.log("oder ein Lesezeichen mit altem Port — dann: npm run dev:tunnel probieren.");
+        console.log("Abgabe (Prof): npm run build → Ordner dist/ zippen, index.html mit Live Server öffnen.");
         console.log("====================================================================");
         console.log("");
       }, 400);
@@ -33,11 +34,23 @@ function devServerReminderPlugin(): Plugin {
 export default defineConfig({
   root: ".",
   publicDir: "public",
+  /** Relativ: ZIP entpacken, index.html per Live Server — Pfade zu game.js & assets funktionieren. */
+  base: "./",
   plugins: isTunnelMode ? [] : [basicSsl(), devServerReminderPlugin()],
   server: {
     host: isTunnelMode ? "127.0.0.1" : true,
     port: 5173,
     strictPort: true,
     https: isTunnelMode ? false : true,
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        inlineDynamicImports: true,
+        entryFileNames: "game.js",
+        chunkFileNames: "game.js",
+        assetFileNames: "assets/[name][extname]",
+      },
+    },
   },
 });

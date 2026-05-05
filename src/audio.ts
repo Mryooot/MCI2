@@ -106,7 +106,7 @@ export async function startMusicLoopIfAvailable(): Promise<void> {
   if (musicBufferSource !== null) {
     return;
   }
-  const tryUrls: string[] = ["/audio/theme.ogg", "/audio/theme.mp3"];
+  const tryUrls: string[] = ["./audio/theme.ogg", "./audio/theme.mp3"];
   let buf: AudioBuffer | null = null;
   let u: number = 0;
   for (u = 0; u < tryUrls.length; u = u + 1) {

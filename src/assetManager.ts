@@ -1,21 +1,9 @@
 /**
  * Lädt alle Bilder für das Spiel.
- * Raum/Türen/Umgebung: PNGs aus assets/images/environment.
- * Spieler/Gegner/Boss: optional ein horizontaler Strip unter assets/images/characters/exports/ — sonst prozedural.
+ * Raum/Türen/Umgebung: PNGs unter ./assets/images/environment/ (Vite public/, ZIP-Abgabe).
+ * Spieler/Gegner/Boss: optional horizontale Strips unter ./assets/images/characters/exports/ — sonst prozedural.
  * Pfeil, Stern: Offscreen-Canvases.
  */
-
-import doorBottomClosedPngUrl from "../assets/images/environment/door_bottom_closed.png?url";
-import doorBottomPngUrl from "../assets/images/environment/door_bottom.png?url";
-import doorLeftClosedPngUrl from "../assets/images/environment/door_left_closed.png?url";
-import doorLeftPngUrl from "../assets/images/environment/door_left.png?url";
-import doorRightClosedPngUrl from "../assets/images/environment/door_right_closed.png?url";
-import doorRightPngUrl from "../assets/images/environment/door_right.png?url";
-import doorTopClosedPngUrl from "../assets/images/environment/door_top_closed.png?url";
-import doorUpPngUrl from "../assets/images/environment/door_up.png?url";
-import coinPngUrl from "../assets/images/environment/coin.png?url";
-import keyPngUrl from "../assets/images/environment/key.png?url";
-import roomPngUrl from "../assets/images/environment/room.png?url";
 
 import {
   BOSS_CHARACTER_FPS_IDLE,
@@ -30,18 +18,28 @@ import {
   PLAYER_CHARACTER_STRIP_FRAME_COUNT,
 } from "./constants";
 
-const characterExportPngUrls: Record<string, string> = {
-  ...(import.meta.glob("../assets/images/characters/exports/*.png", {
-    eager: true,
-    query: "?url",
-    import: "default",
-  }) as Record<string, string>),
-  ...(import.meta.glob("../assets/images/characters/exports/enemies/*.png", {
-    eager: true,
-    query: "?url",
-    import: "default",
-  }) as Record<string, string>),
-};
+/**
+ * Relativ zur index.html (Vite kopiert public/ nach dist/, Live Server gleicher Ordner).
+ */
+const GAME_ASSETS: string = "./assets/";
+
+const roomPngUrl: string = GAME_ASSETS + "images/environment/room.png";
+const doorUpPngUrl: string = GAME_ASSETS + "images/environment/door_up.png";
+const doorTopClosedPngUrl: string = GAME_ASSETS + "images/environment/door_top_closed.png";
+const doorBottomPngUrl: string = GAME_ASSETS + "images/environment/door_bottom.png";
+const doorBottomClosedPngUrl: string = GAME_ASSETS + "images/environment/door_bottom_closed.png";
+const doorLeftPngUrl: string = GAME_ASSETS + "images/environment/door_left.png";
+const doorLeftClosedPngUrl: string = GAME_ASSETS + "images/environment/door_left_closed.png";
+const doorRightPngUrl: string = GAME_ASSETS + "images/environment/door_right.png";
+const doorRightClosedPngUrl: string = GAME_ASSETS + "images/environment/door_right_closed.png";
+const coinPngUrl: string = GAME_ASSETS + "images/environment/coin.png";
+const keyPngUrl: string = GAME_ASSETS + "images/environment/key.png";
+
+/**
+ * Optionale Export-Strips: Keys müssen mit dem Dateinamen enden (z. B. "player_walk.png").
+ * PNGs nach public/assets/images/characters/exports/ legen und hier eintragen.
+ */
+const characterExportPngUrls: Record<string, string> = {};
 
 /**
  * Horizontaler Sprite-Strip: gleich breite Kacheln, eine Zeile.

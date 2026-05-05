@@ -1,0 +1,12 @@
+Abgabe für Dozierende (ohne npm auf dem Prüfrechner)
+====================================================
+
+1. Im Projekt einmal ausführen:  npm run build
+2. Den kompletten Ordner  dist/  als ZIP packen (z. B. MCI2-dist.zip).
+3. ZIP entpacken.
+4. In VS Code: Rechtsklick auf  dist/index.html  → „Open with Live Server“
+   (oder gleichwertiger statischer Server — Wurzel muss der dist-Ordner sein.)
+
+Enthalten: index.html, game.js, assets/ (Bilder, optional audio/), ggf. weitere public-Dateien.
+
+Entwicklung mit Hot-Reload: weiterhin  npm run dev  im Projektroot.
